@@ -15,6 +15,6 @@
       <p>Пока нет ни одной цитаты. <a href="{% url 'add_quote' %}">Добавьте первую</a>.</p>
     {% endif %}
     <hr/>
-    <a href="{% url 'add_quote' %}">Добавить цитату</a> · <a href="{% url 'top_quotes' %}">Топ-10</a>
+    <a href="{% url 'add_quote' %}">Добавить цитату</a> · <a href="{% url 'top_quotes' %}">Топ-10</a> · <a href="{% url 'list_quotes' %}">Все цитаты</a>
   </div>
 {% endblock %}

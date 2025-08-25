@@ -1,4 +1,5 @@
-from django.db.models import F
+from django.core.paginator import Paginator
+from django.db.models import F, Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -25,10 +26,13 @@ def index(request: HttpRequest) -> HttpResponse:
 @require_POST
 def vote(request: HttpRequest, quote_id: int, action: str) -> HttpResponse:
     quote = get_object_or_404(Quote, pk=quote_id)
-    if action == 'like':
-        Quote.objects.filter(pk=quote.pk).update(likes=F('likes') + 1)
-    elif action == 'dislike':
-        Quote.objects.filter(pk=quote.pk).update(dislikes=F('dislikes') + 1)
+    session_key = f"voted_quote_{quote_id}"
+    if not request.session.get(session_key):
+        if action == 'like':
+            Quote.objects.filter(pk=quote.pk).update(likes=F('likes') + 1)
+        elif action == 'dislike':
+            Quote.objects.filter(pk=quote.pk).update(dislikes=F('dislikes') + 1)
+        request.session[session_key] = action
     return redirect(reverse('index'))
 
 
@@ -68,3 +72,32 @@ def edit_weight(request: HttpRequest, quote_id: int) -> HttpResponse:
 def top_quotes(request: HttpRequest) -> HttpResponse:
     top = Quote.objects.order_by('-likes', 'dislikes', '-views', '-weight', '-created_at')[:10]
     return render(request, 'quotes/top.html', {'quotes': top})
+
+
+def list_quotes(request: HttpRequest) -> HttpResponse:
+    query = (request.GET.get('q') or '').strip()
+    source_type = (request.GET.get('type') or '').strip()
+    ordering = request.GET.get('o') or '-likes'
+
+    qs = Quote.objects.select_related('source').all()
+    if query:
+        qs = qs.filter(Q(text__icontains=query) | Q(source__name__icontains=query))
+    if source_type in dict(Source.SOURCE_TYPES):
+        qs = qs.filter(source__type=source_type)
+
+    allowed_orderings = ['-likes', 'likes', '-views', 'views', '-weight', 'weight', '-created_at', 'created_at']
+    if ordering not in allowed_orderings:
+        ordering = '-likes'
+    qs = qs.order_by(ordering, '-created_at')
+
+    paginator = Paginator(qs, 10)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'quotes/list.html', {
+        'page_obj': page_obj,
+        'query': query,
+        'source_type': source_type,
+        'ordering': ordering,
+        'source_types': Source.SOURCE_TYPES,
+    })

@@ -7,6 +7,16 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
   </head>
   <body>
+    <nav class="container" style="margin-top:1rem">
+      <ul>
+        <li><strong><a href="{% url 'index' %}">Цитаты</a></strong></li>
+      </ul>
+      <ul>
+        <li><a href="{% url 'add_quote' %}">Добавить</a></li>
+        <li><a href="{% url 'list_quotes' %}">Все</a></li>
+        <li><a href="{% url 'top_quotes' %}">Топ-10</a></li>
+      </ul>
+    </nav>
     <main class="container">
       {% block content %}{% endblock %}
     </main>

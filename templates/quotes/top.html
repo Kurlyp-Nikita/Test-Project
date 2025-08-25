@@ -9,6 +9,7 @@
             <div>
               <div style="font-size:1.1rem">{{ q.text }}</div>
               <div><em>{{ q.source.name }}</em> · 👍 {{ q.likes }} / 👎 {{ q.dislikes }} · 👁 {{ q.views }} · ⚖ {{ q.weight }}</div>
+              <div><a href="{% url 'edit_weight' q.id %}">Изменить вес</a></div>
             </div>
           </li>
         {% endfor %}

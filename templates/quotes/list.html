@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="container" style="max-width: 900px; margin: 2rem auto;">
+    <h1>Все цитаты</h1>
+    <form method="get" style="display:flex; gap: 8px; align-items: end; flex-wrap: wrap;">
+      <div style="flex:1 1 300px">
+        <label>Поиск</label>
+        <input type="text" name="q" value="{{ query }}" placeholder="Текст или источник" />
+      </div>
+      <div>
+        <label>Тип источника</label>
+        <select name="type">
+          <option value="">Все</option>
+          {% for val, label in source_types %}
+            <option value="{{ val }}" {% if val == source_type %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Сортировка</label>
+        <select name="o">
+          <option value="-likes" {% if ordering=='-likes' %}selected{% endif %}>По лайкам (убыв.)</option>
+          <option value="likes" {% if ordering=='likes' %}selected{% endif %}>По лайкам (возр.)</option>
+          <option value="-views" {% if ordering=='-views' %}selected{% endif %}>По просмотрам (убыв.)</option>
+          <option value="views" {% if ordering=='views' %}selected{% endif %}>По просмотрам (возр.)</option>
+          <option value="-weight" {% if ordering=='-weight' %}selected{% endif %}>По весу (убыв.)</option>
+          <option value="weight" {% if ordering=='weight' %}selected{% endif %}>По весу (возр.)</option>
+          <option value="-created_at" {% if ordering=='-created_at' %}selected{% endif %}>По дате (новые)</option>
+          <option value="created_at" {% if ordering=='created_at' %}selected{% endif %}>По дате (старые)</option>
+        </select>
+      </div>
+      <div>
+        <button type="submit">Фильтровать</button>
+      </div>
+    </form>
+
+    <hr/>
+
+    {% if page_obj.object_list %}
+      <ol start="{{ page_obj.start_index }}">
+        {% for q in page_obj.object_list %}
+          <li>
+            <div style="margin-bottom: .5rem">
+              <div style="font-size:1.05rem">{{ q.text }}</div>
+              <div><em>{{ q.source.name }} ({{ q.source.get_type_display }})</em> · 👍 {{ q.likes }} / 👎 {{ q.dislikes }} · 👁 {{ q.views }} · ⚖ {{ q.weight }}</div>
+              <div><a href="{% url 'edit_weight' q.id %}">Изменить вес</a></div>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+
+      <nav aria-label="pagination">
+        <ul>
+          {% if page_obj.has_previous %}
+            <li><a href="?q={{ query }}&type={{ source_type }}&o={{ ordering }}&page={{ page_obj.previous_page_number }}">Назад</a></li>
+          {% else %}
+            <li aria-disabled="true"><a>Назад</a></li>
+          {% endif %}
+          <li>Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</li>
+          {% if page_obj.has_next %}
+            <li><a href="?q={{ query }}&type={{ source_type }}&o={{ ordering }}&page={{ page_obj.next_page_number }}">Вперед</a></li>
+          {% else %}
+            <li aria-disabled="true"><a>Вперед</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% else %}
+      <p>Ничего не найдено.</p>
+    {% endif %}
+
+  </div>
+{% endblock %}
+
+
