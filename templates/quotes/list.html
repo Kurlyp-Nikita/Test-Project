@@ -19,14 +19,14 @@
       <div>
         <label>Сортировка</label>
         <select name="o">
-          <option value="-likes" {% if ordering=='-likes' %}selected{% endif %}>По лайкам (убыв.)</option>
-          <option value="likes" {% if ordering=='likes' %}selected{% endif %}>По лайкам (возр.)</option>
-          <option value="-views" {% if ordering=='-views' %}selected{% endif %}>По просмотрам (убыв.)</option>
-          <option value="views" {% if ordering=='views' %}selected{% endif %}>По просмотрам (возр.)</option>
-          <option value="-weight" {% if ordering=='-weight' %}selected{% endif %}>По весу (убыв.)</option>
-          <option value="weight" {% if ordering=='weight' %}selected{% endif %}>По весу (возр.)</option>
-          <option value="-created_at" {% if ordering=='-created_at' %}selected{% endif %}>По дате (новые)</option>
-          <option value="created_at" {% if ordering=='created_at' %}selected{% endif %}>По дате (старые)</option>
+          <option value="-likes" {% if ordering == '-likes' %}selected{% endif %}>По лайкам (убыв.)</option>
+          <option value="likes" {% if ordering == 'likes' %}selected{% endif %}>По лайкам (возр.)</option>
+          <option value="-views" {% if ordering == '-views' %}selected{% endif %}>По просмотрам (убыв.)</option>
+          <option value="views" {% if ordering == 'views' %}selected{% endif %}>По просмотрам (возр.)</option>
+          <option value="-weight" {% if ordering == '-weight' %}selected{% endif %}>По весу (убыв.)</option>
+          <option value="weight" {% if ordering == 'weight' %}selected{% endif %}>По весу (возр.)</option>
+          <option value="-created_at" {% if ordering == '-created_at' %}selected{% endif %}>По дате (новые)</option>
+          <option value="created_at" {% if ordering == 'created_at' %}selected{% endif %}>По дате (старые)</option>
         </select>
       </div>
       <div>
