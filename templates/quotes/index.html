@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="container" style="max-width: 700px; margin: 2rem auto;">
+    <h1>Случайная цитата</h1>
+    {% if quote %}
+      <blockquote style="font-size:1.3rem; line-height:1.6;">{{ quote.text }}</blockquote>
+      <p><em>Источник:</em> {{ quote.source.name }} ({{ quote.source.get_type_display }})</p>
+      <p>Просмотров: {{ quote.views }} | Лайков: {{ quote.likes }} | Дизлайков: {{ quote.dislikes }}</p>
+      <form action="{% url 'vote' quote.id 'like' %}" method="post" style="display:inline-block">{% csrf_token %}<button type="submit">Лайк</button></form>
+      <form action="{% url 'vote' quote.id 'dislike' %}" method="post" style="display:inline-block; margin-left: 8px;">{% csrf_token %}<button type="submit">Дизлайк</button></form>
+      <div style="margin-top: 8px">
+        <a href="{% url 'edit_weight' quote.id %}">Изменить вес</a>
+      </div>
+    {% else %}
+      <p>Пока нет ни одной цитаты. <a href="{% url 'add_quote' %}">Добавьте первую</a>.</p>
+    {% endif %}
+    <hr/>
+    <a href="{% url 'add_quote' %}">Добавить цитату</a> · <a href="{% url 'top_quotes' %}">Топ-10</a>
+  </div>
+{% endblock %}

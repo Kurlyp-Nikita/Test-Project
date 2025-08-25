@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="container" style="max-width: 700px; margin: 2rem auto;">
+    <h1>Топ-10 по лайкам</h1>
+    {% if quotes %}
+      <ol>
+        {% for q in quotes %}
+          <li>
+            <div>
+              <div style="font-size:1.1rem">{{ q.text }}</div>
+              <div><em>{{ q.source.name }}</em> · 👍 {{ q.likes }} / 👎 {{ q.dislikes }} · 👁 {{ q.views }} · ⚖ {{ q.weight }}</div>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>Нет данных.</p>
+    {% endif %}
+    <hr/>
+    <a href="{% url 'index' %}">На главную</a>
+  </div>
+{% endblock %}
